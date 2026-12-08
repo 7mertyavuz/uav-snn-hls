@@ -1,0 +1,54 @@
+{
+  "envelope_mb": 26.6,
+  "iha_scale": {
+    "n_in": 512,
+    "n_out": 8,
+    "L": 2,
+    "w_bits": 8,
+    "v_bits": 16,
+    "decay_bits": 18
+  },
+  "n_max_inference": 1619,
+  "n_max_learning": 847,
+  "learning_capacity_ratio": 0.5231624459542927,
+  "stages": [
+    {
+      "op": "grow",
+      "n": 16,
+      "acc": 0.784,
+      "footprint_elig_mb": 0.1978759765625,
+      "frac_envelope": 0.007438946487312029
+    },
+    {
+      "op": "grow",
+      "n": 32,
+      "acc": 0.936,
+      "footprint_elig_mb": 0.40740966796875,
+      "frac_envelope": 0.015316152931156015
+    },
+    {
+      "op": "grow",
+      "n": 48,
+      "acc": 1.0,
+      "footprint_elig_mb": 0.628662109375,
+      "frac_envelope": 0.023633913886278193
+    },
+    {
+      "op": "grow",
+      "n": 64,
+      "acc": 1.0,
+      "footprint_elig_mb": 0.86163330078125,
+      "frac_envelope": 0.03239222935267857
+    },
+    {
+      "op": "prune",
+      "n": 32,
+      "acc": 1.0,
+      "footprint_elig_mb": 0.40740966796875,
+      "frac_envelope": 0.015316152931156015
+    }
+  ],
+  "prune_effective_n": 32,
+  "prune_acc": 1.0,
+  "verdict": "Eligibility zarf-ici tasinabilir: IHA-olcek ogrenme footprint'i (+elig) 26.6 Mb zarfinda; grow/prune kapasite-dogruluk takasini yonetiyor; apoptoz eligibility bellegini geri kazaniyor (kapasite yariya, dogruluk korunur)."
+}

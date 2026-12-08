@@ -1,0 +1,25 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# C/C++ & HLS build artifacts
+*.o
+*.so
+*.out
+tb_nowa_check
+hls_proj/
+vitis_hls.log
+*.jou
+*.log
+
+# Virtual environments & OS junk
+.venv/
+venv/
+.DS_Store
+Thumbs.db

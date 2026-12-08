@@ -1,0 +1,76 @@
+{
+  "measured": {
+    "csim_pred_match": "64/64",
+    "csim_logit_err": 4.7e-09,
+    "csim_acc": 1.0
+  },
+  "estimated": {
+    "macs": {
+      "dense": 365088,
+      "gated": 28543.0,
+      "b0": 240000,
+      "b1": 115200,
+      "sparsity_gain": 12.790806852818555,
+      "measured": true
+    },
+    "latency": {
+      "II": 1,
+      "per_t_drain": true,
+      "cycles": 10508,
+      "us_per_sample": 35.02666666666667,
+      "throughput_ksps": 28.54967643700038
+    },
+    "latency_band": {
+      "iyimser (II=1, drain yok \u2014 eski model)": {
+        "II": 1,
+        "per_t_drain": false,
+        "cycles": 7488,
+        "us_per_sample": 24.96,
+        "throughput_ksps": 40.06410256410256
+      },
+      "gercekci (II=1, per-t drain)": {
+        "II": 1,
+        "per_t_drain": true,
+        "cycles": 10508,
+        "us_per_sample": 35.02666666666667,
+        "throughput_ksps": 28.54967643700038
+      },
+      "II=2 (kismi-unroll/port-cakisma)": {
+        "II": 2,
+        "per_t_drain": true,
+        "cycles": 15308,
+        "us_per_sample": 51.026666666666664,
+        "throughput_ksps": 19.59759602822054
+      },
+      "kotu (II=4)": {
+        "II": 4,
+        "per_t_drain": true,
+        "cycles": 24908,
+        "us_per_sample": 83.02666666666667,
+        "throughput_ksps": 12.04432310904127
+      }
+    },
+    "dsp": {
+      "peak_shared": 106,
+      "upper_parallel": 154,
+      "of_1248_pct": 12.33974358974359
+    },
+    "mem": {
+      "weight_mb": 0.0595550537109375,
+      "state_extra_bits": 6336,
+      "total_mb": 0.0670623779296875,
+      "envelope_pct": 0.2521142027431861,
+      "bram_blocks_est": 2,
+      "of_144_pct": 1.3888888888888888,
+      "uram_needed": false
+    },
+    "power": {
+      "energy_compute_nj": 25.6887,
+      "energy_mem_nj": 14.2715,
+      "energy_core_nj": 39.9602,
+      "core_dyn_power_mw": 1.1408507803578225,
+      "mem_frac": 0.35714285714285715,
+      "note": "cekirdek=hesap+bellek(45nm FP ust-sinir). Platform tabani ~2-5W (SoC+clock) AYRI ve baskin; kartta toplam WATT. Gercek = on-board (H5)."
+    }
+  }
+}

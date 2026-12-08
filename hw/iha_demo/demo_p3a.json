@@ -1,0 +1,126 @@
+{
+  "regime": "decoupled_ego_raw (ego_couple=False)",
+  "why_regime": "faithful (ego_couple=True) lineer toplam-okumada sansta (T3a/b honest-neg); decoupled model gercekten ogreniyor (~0.69).",
+  "decision_path": {
+    "label": "static-format fixed-point inference == nowa_infer.cpp csim (bit-identical, H2/B3)",
+    "measured": true,
+    "n_in": 512,
+    "n_ch": 64,
+    "n_out": 8,
+    "T": 20,
+    "retina": "16x16x2",
+    "acc": 0.69375,
+    "chance": 0.125,
+    "N": 160,
+    "in_density": 0.0503936767578125,
+    "trace_first12": [
+      {
+        "i": 0,
+        "pred": 5,
+        "true": 1,
+        "ok": false
+      },
+      {
+        "i": 1,
+        "pred": 4,
+        "true": 4,
+        "ok": true
+      },
+      {
+        "i": 2,
+        "pred": 2,
+        "true": 2,
+        "ok": true
+      },
+      {
+        "i": 3,
+        "pred": 3,
+        "true": 3,
+        "ok": true
+      },
+      {
+        "i": 4,
+        "pred": 1,
+        "true": 5,
+        "ok": false
+      },
+      {
+        "i": 5,
+        "pred": 0,
+        "true": 0,
+        "ok": true
+      },
+      {
+        "i": 6,
+        "pred": 4,
+        "true": 4,
+        "ok": true
+      },
+      {
+        "i": 7,
+        "pred": 4,
+        "true": 4,
+        "ok": true
+      },
+      {
+        "i": 8,
+        "pred": 7,
+        "true": 7,
+        "ok": true
+      },
+      {
+        "i": 9,
+        "pred": 3,
+        "true": 3,
+        "ok": true
+      },
+      {
+        "i": 10,
+        "pred": 1,
+        "true": 1,
+        "ok": true
+      },
+      {
+        "i": 11,
+        "pred": 6,
+        "true": 6,
+        "ok": true
+      }
+    ]
+  },
+  "kpi": {
+    "latency_us": {
+      "p50": 8.400005754083395,
+      "p99": 48.56601968640456,
+      "p999": 64.72640388528917,
+      "max": 100.79998173750937
+    },
+    "guaranteed_hz_p999": 15449.645584702059,
+    "grow_med_us": 0.600004568696022,
+    "event_suppression_pct": {
+      "mean": 52.8152932615046,
+      "std": 0.9233332849520369,
+      "ci95": [
+        52.08562102327662,
+        53.5449654997326
+      ]
+    },
+    "energy_nJ": {
+      "raw": 29.57808,
+      "inhib": 13.9569
+    },
+    "core_energy_nJ_iha_estimate": 60.0,
+    "core_power_mW_estimate": 3.2,
+    "platform_power_W_estimate": [
+      2.0,
+      5.0
+    ]
+  },
+  "labels": {
+    "decision_path": "[OLCULU]",
+    "latency": "[OLCULU: CANLI]",
+    "suppression": "[OLCULU: 6-seed]",
+    "core_energy": "[TAHMIN]",
+    "on_board_kpi": "[PENDING: Kria+DVS]"
+  }
+}

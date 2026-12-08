@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark suite, please cite it using the metadata below."
+title: "uav-snn-hls: Fixed-Point Spiking State-Space Model HLS Core & UAV Event-Camera Suppression Benchmarks"
+type: software
+authors:
+  - family-names: Yavuz
+    given-names: Hasan Mert
+    email: 223323607+7mertyavuz@users.noreply.github.com
+repository-code: "https://github.com/7mertyavuz/uav-snn-hls"
+license: MIT
+version: "0.1.0"
+keywords:
+  - fpga
+  - vitis-hls
+  - spiking-neural-networks
+  - neuromorphic
+  - edge-ai
+  - uav
+  - event-camera
+  - fixed-point

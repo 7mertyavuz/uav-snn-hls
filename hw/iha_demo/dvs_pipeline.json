@@ -1,0 +1,37 @@
+{
+  "chain": "structural DVS event (x,y,p,t) -> events_to_tensor (T x N_IN 0/1) -> static-format fixed-point infer (== nowa_infer.cpp csim, bit-identical H2/B3) -> decision",
+  "csim_note": "Python static-format golden; nowa_infer.cpp is bit-identical (H2/B3 MSVC csim 64/64). C++ csim binary [PENDING: MSVC/Vitis] — no compiler on this machine.",
+  "path_A_meaningful": {
+    "source": "make_egomotion DVS-format retina (16x16x2=512, ch=(y*W+x)*2+p)",
+    "n_in": 512,
+    "n_ch": 64,
+    "T": 20,
+    "acc": 0.69375,
+    "chance": 0.125,
+    "N": 160,
+    "density": {
+      "in_density": 0.0503936767578125,
+      "events_per_sample": 516.03125,
+      "active_step_ratio": 1.0
+    },
+    "label": "[OLCULU]"
+  },
+  "path_B_connector": {
+    "source": "make_synthetic_dvs structural events (x,y,p,t) -> events_to_tensor(ds=8)",
+    "channel_match": {
+      "C": 512,
+      "N_IN": 512,
+      "ok": true
+    },
+    "N": 64,
+    "deterministic": true,
+    "density": {
+      "in_density": 0.03470458984375,
+      "events_per_sample": 355.375,
+      "active_step_ratio": 1.0
+    },
+    "accuracy_claim": false,
+    "label": "[OLCULU: zincir + deterministik karar; dogruluk iddiasi yok]"
+  },
+  "on_board": "[PENDING: Kria+DVS camera]"
+}

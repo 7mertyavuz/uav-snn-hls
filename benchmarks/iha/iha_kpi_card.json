@@ -1,0 +1,52 @@
+{
+  "latency": {
+    "n": 300,
+    "mean_us": 9.763000040644934,
+    "p50_us": 8.600000001024455,
+    "p99_us": 47.411996420123515,
+    "p999_us": 70.94130320911083,
+    "max_us": 91.30000398727134,
+    "guaranteed_hz_p999": 14096.160554766526,
+    "grow_med_us": 0.5999972927384079,
+    "grow_max_us": 5.500005499925464
+  },
+  "energy": {
+    "supp_mean": 52.8152932615046,
+    "supp_std": 0.9233332849520369,
+    "ci": [
+      52.08562102327662,
+      53.5449654997326
+    ],
+    "en_raw": 29.57808,
+    "en_inh": 13.9569,
+    "src": "run_energy_multiseed.py (6 seed)"
+  },
+  "hw_energy_uJ": [
+    0.2,
+    2.0
+  ],
+  "hw_src": "hardware_estimate.py (Loihi2/Akida tahmini, tek çekirdek)",
+  "robustness": [
+    [
+      "temiz",
+      0.0,
+      0.93
+    ],
+    [
+      "additif p=0.1",
+      0.1,
+      0.88
+    ],
+    [
+      "additif p=0.2",
+      0.2,
+      0.81
+    ],
+    [
+      "adversarial ε=0.05",
+      0.05,
+      0.91
+    ]
+  ],
+  "robust_src": "robustness_noise.py (gerçek SHD, GPU koşusu)"
+}
