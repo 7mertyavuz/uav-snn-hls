@@ -66,14 +66,23 @@ Expected verification tail:
   H2 CSIM GECTI
 ```
 
-### 2. Set Up Python Environment & Run Tests
+### 2. Set Up Python Environment & Run Checks (`Makefile` or direct CLI)
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
+# Run both inference and e-prop C-simulations + Python suite via Makefile
+make csim csim-learn
+make example
+make lint test
+```
+
+You can also invoke each step directly:
+```bash
 python -W error::SyntaxWarning -m compileall -q .
+python examples/quickstart_uav_pipeline.py
 pytest tests/ -v
 ```
 
@@ -81,6 +90,7 @@ pytest tests/ -v
 
 ```bash
 python -m hw.hls.estimate_resources
+python -m hw.hls.estimate_resources export_summary_iha.json
 python -c "from hw.fixedpoint.mem_budget import footprint; print(footprint(512, 8, 64, 2, with_elig=True))"
 ```
 
@@ -92,18 +102,22 @@ python -c "from hw.fixedpoint.mem_budget import footprint; print(footprint(512, 
 uav-snn-hls/
 ├── hw/
 │   ├── fixedpoint/          # Bit-accurate fixed-point emulator, DSP48E2 & Kria SRAM budget
-│   ├── hls/                 # Synthesizable C++17 / Vitis HLS inference & e-prop kernels + ap_shim
+│   ├── hls/                 # Synthesizable C++17 / Vitis HLS inference & e-prop kernels + C-sim testbenches
 │   │   └── weights/         # Static quantized weight header & 64-sample golden test vectors
-│   └── iha_demo/            # UAV DVS decision-path & pipeline scripts
+│   └── iha_demo/            # UAV DVS decision-path & pipeline scripts (with standalone JSON fallback)
 ├── benchmarks/
 │   ├── spiking_ssm2.py      # Spiking State-Space Model core (NumPy / optional CuPy)
 │   ├── egomotion_data.py    # Synthetic DVS ego-motion + IMU inhibition proxy
 │   └── iha/                 # Multi-seed UAV suppression & energy benchmarks
+├── examples/                # Self-contained quickstart CLI (DVS gating + FXP + SRAM budget)
 ├── docs/                    # Technical notes (HLS_RESULTS, FIXEDPOINT_RESULTS, UAV_BENCHMARKS)
 ├── figures/                 # Sweep, suppression, and KPI figures
-├── tests/                   # Automated pytest verification (C-sim, fixed-point, UAV gating)
+├── tests/                   # Automated pytest verification (C-sim inference/e-prop, estimator, UAV gating)
 ├── CITATION.cff
+├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
+├── Makefile
+├── SECURITY.md
 └── pyproject.toml
 ```
 

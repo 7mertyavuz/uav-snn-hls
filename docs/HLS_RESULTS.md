@@ -6,9 +6,9 @@ This document summarizes the measured C-simulation verification and analytical F
 
 ## Architecture Overview
 
-- **Inference kernel ([`nowa_infer.hpp`](../hw/hls/nowa_infer.hpp), [`nowa_infer.cpp`](../hw/hls/nowa_infer.cpp)):** Two-block (`L=2`) diagonal spiking state-space model (`sel_dt=False`, soft reset `A`, LayerNorm on block 1 via LUT-based [`fixed_rsqrt.hpp`](../hw/hls/fixed_rsqrt.hpp)). Store points are quantized via static `ap_fixed<W, I, AP_RND, AP_SAT>` / `ap_ufixed` templates while inner accumulators remain wide (48-bit equivalent).
-- **Learning kernel ([`nowa_learn.hpp`](../hw/hls/nowa_learn.hpp), [`nowa_learn.cpp`](../hw/hls/nowa_learn.cpp)):** Forward eligibility-trace e-prop update (`e_ij(t) = a_j * e_ij(t-1) + sc_j * u_i(t)`), designed for on-chip continual weight updates (`W_in_rw`, `Wo_rw`).
-- **Dual build target:** The exact same C++ source compiles on host Linux/macOS/Windows via [`ap_shim.hpp`](../hw/hls/ap_shim.hpp) for bit-accurate C-simulation, and under Vitis HLS via `-DNOWA_USE_AP_FIXED` using [`run_hls.tcl`](../hw/hls/run_hls.tcl) targeting XCK26 (`xck26-sfvc784-2LV-c`).
+- **Inference kernel ([`nowa_infer.hpp`](../hw/hls/nowa_infer.hpp), [`nowa_infer.cpp`](../hw/hls/nowa_infer.cpp)):** Two-block (`L=2`) diagonal spiking state-space model (`sel_dt=False`, soft reset `A`, LayerNorm on block 1 via LUT-based [`fixed_rsqrt.hpp`](../hw/hls/fixed_rsqrt.hpp)). Store points are quantized via static `ap_fixed<W, I, AP_RND, AP_SAT>` / `ap_ufixed` templates while inner accumulators remain wide (48-bit equivalent). Verified against Python fixed-point golden vectors in [`tb_nowa.cpp`](../hw/hls/tb_nowa.cpp).
+- **Learning kernel ([`nowa_learn.hpp`](../hw/hls/nowa_learn.hpp), [`nowa_learn.cpp`](../hw/hls/nowa_learn.cpp)):** Forward eligibility-trace e-prop update (`e_ij(t) = a_j * e_ij(t-1) + sc_j * u_i(t)`), designed for on-chip continual weight updates (`W_in_rw`, `Wo_rw`). Host C++17 C-simulation verified via [`tb_nowa_learn.cpp`](../hw/hls/tb_nowa_learn.cpp) (`[MEASURED]` weight updates finite, non-zero eligibility/readout delta, and sample cross-entropy loss reduced `1.7777 -> 0.0000` over `8` steps).
+- **Dual build target:** The exact same C++ source compiles on host Linux/macOS/Windows via [`ap_shim.hpp`](../hw/hls/ap_shim.hpp) for bit-accurate C-simulation (`-Wall -Wextra -Wno-unknown-pragmas -Werror`), and under Vitis HLS via `-DNOWA_USE_AP_FIXED` using [`run_hls.tcl`](../hw/hls/run_hls.tcl) targeting XCK26 (`xck26-sfvc784-2LV-c`).
 
 ## Summary of Results (Kria KV260 / XCK26 @ 300 MHz)
 
@@ -16,6 +16,7 @@ This document summarizes the measured C-simulation verification and analytical F
 | :--- | :--- | :--- | :--- |
 | Golden C-sim class match (`64` samples) | `64/64 (1.0000)` | `64/64 (1.0000)` | `[MEASURED]` |
 | Max logit absolute error vs Python fixed-point | `4.688e-09` (`4.7e-09`) | `4.7e-09` | `[MEASURED]` |
+| e-prop C-sim weight update (`tb_nowa_learn.cpp`) | Loss `1.7777 -> 0.0000` (`8` steps, `max \|dWo\| = 0.293`) | — | `[MEASURED]` |
 | Dense MACs / sample | `365,088` | `742,912` | `[MEASURED]` |
 | Spike-gated MACs / sample | `28,543.0` | `42,899.2` | `[MEASURED]` |
 | Sparsity gain (`dense / gated`) | `12.79x` | `17.32x` | `[MEASURED]` |
@@ -31,7 +32,7 @@ This document summarizes the measured C-simulation verification and analytical F
 ## Reproducing Locally
 
 ```bash
-g++ -std=c++17 -O2 -Wall -Wextra -Ihw/hls -Ihw/hls/weights \
-    hw/hls/tb_nowa.cpp hw/hls/nowa_infer.cpp -o /tmp/tb_nowa_check
-/tmp/tb_nowa_check
+make csim csim-learn
+python -m hw.hls.estimate_resources
+python -m hw.hls.estimate_resources export_summary_iha.json
 ```
