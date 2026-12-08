@@ -21,6 +21,10 @@ def test_nowa_infer_csim_golden_match(tmp_path):
         "g++",
         "-std=c++17",
         "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wno-unknown-pragmas",
+        "-Werror",
         f"-I{HLS_DIR}",
         f"-I{WEIGHTS_DIR}",
         str(HLS_DIR / "tb_nowa.cpp"),
@@ -49,6 +53,10 @@ def test_nowa_learn_kernel_compiles(tmp_path):
         "g++",
         "-std=c++17",
         "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wno-unknown-pragmas",
+        "-Werror",
         "-c",
         f"-I{HLS_DIR}",
         f"-I{WEIGHTS_DIR}",
@@ -59,3 +67,30 @@ def test_nowa_learn_kernel_compiles(tmp_path):
     comp = subprocess.run(cmd, capture_output=True, text=True, check=False)
     assert comp.returncode == 0, f"nowa_learn.cpp compilation failed:\n{comp.stderr}"
     assert obj.exists() and obj.stat().st_size > 0
+
+
+@pytest.mark.skipif(shutil.which("g++") is None, reason="g++ compiler not available")
+def test_nowa_learn_csim_updates_weights(tmp_path):
+    """Compile and run tb_nowa_learn.cpp + nowa_learn.cpp; verify weight update & loss drop."""
+    exe = tmp_path / "tb_nowa_learn_check"
+    cmd = [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wno-unknown-pragmas",
+        "-Werror",
+        f"-I{HLS_DIR}",
+        f"-I{WEIGHTS_DIR}",
+        str(HLS_DIR / "tb_nowa_learn.cpp"),
+        str(HLS_DIR / "nowa_learn.cpp"),
+        "-o",
+        str(exe),
+    ]
+    comp = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    assert comp.returncode == 0, f"tb_nowa_learn compilation failed:\n{comp.stderr}"
+
+    run = subprocess.run([str(exe)], capture_output=True, text=True, check=False)
+    assert run.returncode == 0, f"tb_nowa_learn runtime failed:\n{run.stderr}\n{run.stdout}"
+    assert "P4C LEARN CSIM GECTI" in run.stdout

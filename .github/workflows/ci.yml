@@ -25,12 +25,20 @@ jobs:
 
       - name: Run Vitis HLS C-simulation (g++ ap_shim)
         run: |
-          g++ -std=c++17 -O2 -Wall -Wextra -Ihw/hls -Ihw/hls/weights \
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-unknown-pragmas -Werror \
+              -Ihw/hls -Ihw/hls/weights \
               hw/hls/tb_nowa.cpp hw/hls/nowa_infer.cpp -o /tmp/tb_nowa_check
           /tmp/tb_nowa_check
+          g++ -std=c++17 -O2 -Wall -Wextra -Wno-unknown-pragmas -Werror \
+              -Ihw/hls -Ihw/hls/weights \
+              hw/hls/tb_nowa_learn.cpp hw/hls/nowa_learn.cpp -o /tmp/tb_nowa_learn_check
+          /tmp/tb_nowa_learn_check
 
       - name: Compile-check Python with SyntaxWarning as error
         run: python -W error::SyntaxWarning -m compileall -q .
+
+      - name: Run UAV quickstart example
+        run: python examples/quickstart_uav_pipeline.py
 
       - name: Run unit tests
         run: pytest tests/ -v
