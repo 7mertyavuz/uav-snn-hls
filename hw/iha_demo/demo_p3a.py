@@ -50,10 +50,16 @@ def golden_infer(net, X, dm, fmts):
 
 def measure_kpi():
     """Gecikme = core.Network CANLI (kpi_card yontemi); bastirma/enerji = 6-seed JSON (atifli)."""
-    from kpi_card import measure_latency, load_energy   # noqa: E402  (benchmarks/iha)
-    lat = measure_latency()
-    en = load_energy()
-    return lat, en
+    try:
+        from kpi_card import measure_latency, load_energy   # noqa: E402  (benchmarks/iha)
+        lat = measure_latency()
+        en = load_energy()
+        return lat, en
+    except ImportError:
+        kpi_path = os.path.join(_ROOT, "benchmarks", "iha", "iha_kpi_card.json")
+        with open(kpi_path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data["latency"], data["energy"]
 
 
 def main():

@@ -177,9 +177,18 @@ def _make_figure(ev, en, supp_m, supp_s, ci_lo, ci_hi, acc, chance):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-    import figstyle; figstyle.apply_style()
-    from figstyle import FIXED, GOOD, WARN
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+        import figstyle; figstyle.apply_style()
+        from figstyle import FIXED, GOOD, WARN
+    except ImportError:
+        plt.rcParams.update({
+            "axes.grid": True,
+            "grid.alpha": 0.3,
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+        })
+        FIXED, GOOD, WARN = "#2b5c8f", "#2e8b57", "#c0392b"
 
     conds = ["no-ego", "ego-raw", "ego-inhib"]
     keys = ["noego", "raw", "inhib"]
